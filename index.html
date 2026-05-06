@@ -316,7 +316,7 @@
             </div>
             <div class="card">
                 <h3>🎯 Mayor impacto</h3>
-                <div class="stat-highlight tooltip-custom" data-tooltip="Utilizada en 23 países – generó confianza y capilaridad">23 de 29 países</div>
+                <div class="stat-highlight tooltip-custom" data-tooltip="Utilizada en 23 países – generó confianza y permitió abarcar más votantes">23 de 29 países</div>
                 <p><strong>Táctica de Afinidad</strong> consolidada como actividad de mayor efectividad.</p>
             </div>
             <div class="card">
@@ -560,6 +560,11 @@
             </ul>
             <p><strong>Conclusión Final:</strong> La campaña fue resiliente y logró resultados positivos gracias al esfuerzo humano, pero para 2026 requiere una transición de un modelo de "voluntariado espontáneo" a uno de "estructura orgánica profesionalizada" con soporte financiero y técnico real.</p>
         </div>
+        <div style="display: flex; justify-content: center; margin: 2.5rem 0; width: 100%;">
+            <button class="btn-interact" onclick="descargarResumen()" style="padding: 1rem 2rem; font-size: 1rem; cursor: pointer;">
+                Resumen evaluación Análisis Evaluación Congreso 2026
+            </button>
+        </div>
     </section>
 </main>
 
@@ -630,6 +635,13 @@
     
     document.getElementById('year').innerText = new Date().getFullYear() + ' · Análisis basado en fuentes oficiales';
     window.dispatchEvent(new Event('resize'));
+
+    function descargarResumen() {
+         // ID del archivo: 1JpVs7eO_wVNdhfTBt3lD-AtFTPITuybF
+        const urlDescarga = 'https://drive.google.com/uc?export=download&id=1JpVs7eO_wVNdhfTBt3lD-AtFTPITuybF';
+        window.open(urlDescarga, '_blank');
+    }
+    
 </script>
 
 <style>
