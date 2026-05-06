@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Evaluación Congreso 2026 – Exterior | Análisis Estratégico Completo</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F5F9FA;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: #111211;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER FIJO */
+        .header {
+            background-color: #182B30;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: -0.3px;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: #CFDDE0;
+            margin-top: 0.1rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background-color: #274FF2;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn:hover {
+            background-color: #1a3bc2;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Secciones: ocultas por defecto (excepto Inicio) */
+        .section {
+            display: none;
+            scroll-margin-top: 90px;
+        }
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-left: 5px solid #1DF569;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #182B30;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #E2EDF2;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: #182B30;
+            font-weight: 600;
+        }
+
+        .stat-highlight {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #274FF2;
+            margin: 0.5rem 0;
+        }
+
+        .badge {
+            background: #EEF2F5;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin: 0.2rem;
+            color: #182B30;
+        }
+
+        .badge-sm {
+            font-size: 0.7rem;
+            background: #EAF4F8;
+        }
+
+        .country-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tooltip-custom {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dashed #274FF2;
+        }
+        .tooltip-custom:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            background: #182B30;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            white-space: nowrap;
+            bottom: 150%;
+            left: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .btn-interact {
+            background-color: #274FF2;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            margin: 0.5rem 0.5rem 0 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-interact:hover {
+            background-color: #1a3bc2;
+            box-shadow: 0 4px 10px rgba(39,79,242,0.3);
+        }
+
+        .graph-container {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #E2EDF2;
+        }
+
+        .quote-card {
+            background: #F0F6FA;
+            border-left: 4px solid #1DF569;
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+        }
+
+        .word-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        .cloud-badge {
+            background: #E9EDF2;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .cloud-badge.large { font-size: 1.1rem; padding: 0.5rem 1.2rem; background: #274FF2; color: white; }
+        .cloud-badge.medium { font-size: 0.95rem; }
+
+        .frequency-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.75rem 0;
+        }
+        .bar-label {
+            width: 180px;
+            font-weight: 500;
+        }
+        .bar-fill {
+            flex: 1;
+            height: 10px;
+            background-color: #E2EDF2;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .bar-fill span {
+            display: block;
+            height: 100%;
+            background-color: #274FF2;
+            border-radius: 10px;
+        }
+
+        footer {
+            background-color: #182B30;
+            color: #CFDDE0;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #1DF56930;
+        }
+
+        @media (max-width: 760px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-menu {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .tooltip-custom:hover::after {
+                white-space: normal;
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+        <div class="logo">
+            <h1>📊 Evaluación Congreso 2026</h1>
+            <p>Análisis equipos exteriores · campaña internacional</p>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn" data-section="inicio">Inicio</button>
+            <button class="nav-btn" data-section="participantes">Participantes</button>
+            <button class="nav-btn" data-section="metodologia">Metodología</button>
+            <button class="nav-btn" data-section="fortalezas">Fortalezas</button>
+            <button class="nav-btn" data-section="limitaciones">Limitaciones</button>
+            <button class="nav-btn" data-section="conclusiones">Conclusiones</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="section active">
+        <h2 class="section-title">📌 Inicio · Resumen Ejecutivo</h2>
+        <p style="font-size:1.1rem; margin-bottom:1rem;">Análisis de percepción de los equipos de trabajo en el exterior durante la campaña para el Congreso de la República 2026. Evaluación de resultados, impacto estratégico y líneas de mejora.</p>
+        <div class="card-grid">
+            <div class="card">
+                <h3>⚠️ Potencial no alcanzado</h3>
+                <div class="stat-highlight tooltip-custom" data-tooltip="3 países (10.3%) – sensación de potencial no alcanzado totalmente">25% Regular</div>
+                <p>El 25% de los equipos calificó el resultado como Regular, evidenciando margen de mejora.</p>
+            </div>
+            <div class="card">
+                <h3>🎯 Mayor impacto</h3>
+                <div class="stat-highlight tooltip-custom" data-tooltip="Utilizada en 23 países – generó confianza y capilaridad">23 de 29 países</div>
+                <p><strong>Táctica de Afinidad</strong> consolidada como actividad de mayor efectividad.</p>
+            </div>
+            <div class="card">
+                <h3>📢 Presencia del candidato</h3>
+                <div class="stat-highlight">62% nivel Medio</div>
+                <p>Presencia y recordación del candidato es <strong>Media</strong> en 18 países, Alto solo en 3.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PARTICIPANTES -->
+    <section id="participantes" class="section">
+        <h2 class="section-title">🌍 Participantes · 29 países</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>🌏 Europa, Asia y Oceanía</h3>
+                <p><strong>14 países (48.3%)</strong></p>
+                <div class="country-list">
+                    <span class="badge">Alemania</span> <span class="badge">Australia</span> <span class="badge">Austria</span> <span class="badge">Bélgica</span>
+                    <span class="badge">Dinamarca</span> <span class="badge">Francia</span> <span class="badge">Inglaterra</span> <span class="badge">Islandia</span>
+                    <span class="badge">Italia</span> <span class="badge">Nueva Zelanda</span> <span class="badge">Países Bajos</span> <span class="badge">Portugal</span>
+                    <span class="badge">Suecia</span> <span class="badge">Suiza</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🌎 Norte América y el Caribe</h3>
+                <p><strong>8 países (27.6%)</strong></p>
+                <div class="country-list">
+                    <span class="badge">Aruba</span> <span class="badge">Canadá</span> <span class="badge">Curazao</span> <span class="badge">Estados Unidos</span>
+                    <span class="badge">México</span> <span class="badge">Panamá</span> <span class="badge">Puerto Rico</span> <span class="badge">República Dominicana</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🪇 Sur América</h3>
+                <p><strong>7 países (24.1%)</strong></p>
+                <div class="country-list">
+                    <span class="badge">Argentina</span> <span class="badge">Brasil</span> <span class="badge">Chile</span> <span class="badge">Ecuador</span>
+                    <span class="badge">Perú</span> <span class="badge">Uruguay</span> <span class="badge">Venezuela</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN METODOLOGÍA -->
+    <section id="metodologia" class="section">
+        <h2 class="section-title">📐 Metodología</h2>
+        <div class="card">
+            <p><strong>🔹 Tabulación cuantitativa:</strong> análisis estadístico de respuestas en 29 países.<br>
+            <strong>🔹 Análisis de texto:</strong> agrupación de conceptos clave mediante minería cualitativa.<br>
+            <strong>🔹 Triangulación:</strong> cruce de fuentes y percepciones para validar hallazgos.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FORTALEZAS (Preguntas 1 a 8) mejorada con porcentajes y listas -->
+    <section id="fortalezas" class="section">
+        <h2 class="section-title">✅ Fortalezas · Preguntas 1 a 8</h2>
+        
+        <!-- Pregunta 1 -->
+        <div class="graph-container">
+            <h3>📊 Pregunta 1 – Calificación resultado general</h3>
+            <canvas id="chartResultadoGeneral" width="400" height="250" style="max-width:100%; height:auto;"></canvas>
+            <div class="country-list"><strong>Muy positivo:</strong> 6 países (20.7%) – Argentina, Australia, Canadá, Chile, Estados Unidos, Venezuela</div>
+            <div class="country-list"><strong>Positivo:</strong> 19 países (65.5%) – Alemania, Aruba, Austria, Bélgica, Brasil, Curazao, Dinamarca, Francia, Inglaterra, Italia, México, Nueva Zelanda, Panamá, Perú, Portugal, Puerto Rico, República Dominicana, Suecia, Uruguay</div>
+            <div class="country-list"><strong>Regular:</strong> 3 países (10.3%) – Ecuador, Países Bajos, Suiza</div>
+            <div class="country-list"><strong>Negativo:</strong> 1 país (3.4%) – Islandia</div>
+        </div>
+        
+        <!-- Pregunta 2 Actividades -->
+        <div class="graph-container">
+            <h3>🎯 Pregunta 2 – Actividades de mayor impacto</h3>
+            <canvas id="chartActividades" width="400" height="250"></canvas>
+            <p><span class="tooltip-custom" data-tooltip="23 países, 79.3%">📌 Táctica de Afinidad (23 - 79.3%)</span> · Trabajo con líderes (20 - 69%) · Estrategia digital (20 - 69%) · Eventos territoriales (7 - 24%) · Miracones (3 - 10%) · Salidas impacto (3 - 10%) · Otras (2)</p>
+        </div>
+        
+        <!-- Pregunta 3: ¿Por qué funcionaron? visual mejorada -->
+        <div class="card">
+            <h3>💡 Pregunta 3 – ¿Por qué funcionaron estas actividades?</h3>
+            <div class="quote-card">🗣️ “El trabajo con líderes permitió una capilaridad que la campaña central no lograba. La estrategia digital compensó la falta de presencia física.”</div>
+            <div class="word-cloud">
+                <span class="cloud-badge large">Confianza local</span>
+                <span class="cloud-badge medium">Capilaridad</span>
+                <span class="cloud-badge medium">Compensación presencia física</span>
+                <span class="cloud-badge">Líderes voluntarios</span>
+                <span class="cloud-badge">Comunicación directa</span>
+            </div>
+        </div>
+        
+        <!-- Pregunta 4: Nivel presencia (con porcentajes y lista completa) -->
+        <div class="graph-container">
+            <h3>👁️ Pregunta 4 – Nivel de presencia y recordación</h3>
+            <canvas id="chartPresencia" width="400" height="250"></canvas>
+            <div><strong>Alto:</strong> 3 países (10.3%) – Aruba, Dinamarca, Italia</div>
+            <div><strong>Medio:</strong> 18 países (62.1%) – Alemania, Argentina, Australia, Austria, Bélgica, Brasil, Canadá, Chile, Curazao, Ecuador, Estados Unidos, Francia, México, Países Bajos, Panamá, Perú, Suiza, Uruguay</div>
+            <div><strong>Bajo:</strong> 8 países (27.6%) – Inglaterra, Islandia, Nueva Zelanda, Portugal, Puerto Rico, República Dominicana, Suecia, Venezuela</div>
+        </div>
+        
+        <!-- Pregunta 5: Acompañamiento líderes -->
+        <div class="card">
+            <h3>🤝 Pregunta 5 – ¿Los líderes se sintieron acompañados?</h3>
+            <p><strong>Satisfechos:</strong> 23 países (79.3%) – Alemania, Argentina, Aruba, Australia, Bélgica, Brasil, Canadá, Chile, Curazao, Dinamarca, Estados Unidos, Francia, Inglaterra, Islandia, Italia, México, Nueva Zelanda, Países Bajos, Panamá, Portugal, Puerto Rico, Suecia, Uruguay</p>
+            <p><strong>Parcialmente:</strong> 6 países (20.7%) – Austria, Ecuador, Perú, República Dominicana, Suiza, Venezuela</p>
+        </div>
+        
+        <!-- Pregunta 6: Identidad nuevos sectores -->
+        <div class="graph-container">
+            <h3>🧩 Pregunta 6 – Identidad con nuevos sectores</h3>
+            <canvas id="chartIdentidad" width="400" height="250"></canvas>
+            <div><strong>Sí:</strong> 6 países (20.7%) – Alemania, Dinamarca, Estados Unidos, Francia, Italia, Países Bajos</div>
+            <div><strong>Parcialmente:</strong> 11 países (37.9%) – Aruba, Australia, Bélgica, Curazao, México, Panamá, Perú, Portugal, Puerto Rico, República Dominicana, Venezuela</div>
+            <div><strong>No:</strong> 12 países (41.4%) – Argentina, Austria, Brasil, Canadá, Chile, Ecuador, Inglaterra, Islandia, Nueva Zelanda, Suecia, Suiza, Uruguay</div>
+        </div>
+        
+        <!-- Pregunta 7: Impacto coaliciones -->
+        <div class="graph-container">
+            <h3>⚖️ Pregunta 7 – Impacto de coaliciones</h3>
+            <canvas id="chartCoaliciones" width="400" height="250"></canvas>
+            <div><strong>Positivo:</strong> 10 países (34.5%) – Alemania, Argentina, Aruba, Brasil, Canadá, Dinamarca, México, Nueva Zelanda, Suiza, Uruguay</div>
+            <div><strong>No influyó:</strong> 15 países (51.7%) – Australia, Austria, Chile, Curazao, Ecuador, Francia, Inglaterra, Islandia, Panamá, Perú, Portugal, Puerto Rico, República Dominicana, Suecia, Venezuela</div>
+            <div><strong>Negativo:</strong> 4 países (13.8%) – Bélgica, Estados Unidos, Italia, Países Bajos</div>
+        </div>
+        
+        <!-- Pregunta 8: ¿Qué mantener? visual -->
+        <div class="card">
+            <h3>🔄 Pregunta 8 – ¿Qué se debe mantener sí o sí?</h3>
+            <div class="word-cloud">
+                <span class="cloud-badge medium">Trabajo en equipo coordinado</span>
+                <span class="cloud-badge medium">Canales de comunicación directos</span>
+                <span class="cloud-badge large">Libertad de acción local</span>
+                <span class="cloud-badge">Autonomía territorial</span>
+                <span class="cloud-badge">Respaldo central</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN LIMITACIONES (preguntas 9 a 16) mejorada -->
+    <section id="limitaciones" class="section">
+        <h2 class="section-title">⚠️ Limitaciones · Factores críticos</h2>
+        
+        <!-- Pregunta 9: Factores que explican resultado -->
+        <div class="card">
+            <h3>📉 Pregunta 9 – Factores que explican el resultado (top 5)</h3>
+            <div class="frequency-bar"><span class="bar-label">Falta de recursos económicos</span><div class="bar-fill"><span style="width: 37.9%"></span></div><span>11 países (37.9%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Falta de estructura territorial</span><div class="bar-fill"><span style="width: 34.5%"></span></div><span>10 países (34.5%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Poca presencia candidatos</span><div class="bar-fill"><span style="width: 34.5%"></span></div><span>10 países (34.5%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Baja visibilidad del candidato</span><div class="bar-fill"><span style="width: 31%"></span></div><span>9 países (31%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Falta articulación equipos</span><div class="bar-fill"><span style="width: 13.8%"></span></div><span>4 países (13.8%)</span></div>
+            <div class="country-list mt-2"><strong>Países con falta recursos:</strong> Perú, Ecuador, República Dominicana, Italia, Brasil, Suiza, Portugal, Francia, Suecia, Venezuela, Panamá</div>
+        </div>
+        
+        <!-- Pregunta 10: Factores limitantes -->
+        <div class="card">
+            <h3>🚫 Pregunta 10 – Factores que limitaron el crecimiento</h3>
+            <div class="frequency-bar"><span class="bar-label">Baja conexión nuevos votantes</span><div class="bar-fill"><span style="width: 44.8%"></span></div><span>13 países (44.8%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Influencia de otros partidos</span><div class="bar-fill"><span style="width: 44.8%"></span></div><span>13 países (44.8%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Débil posicionamiento del partido</span><div class="bar-fill"><span style="width: 34.5%"></span></div><span>10 países (34.5%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Falta de presencia constante</span><div class="bar-fill"><span style="width: 24.1%"></span></div><span>7 países (24.1%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Falta líderes territoriales</span><div class="bar-fill"><span style="width: 24.1%"></span></div><span>7 países (24.1%)</span></div>
+            <p><strong>Ejemplos:</strong> Baja conexión: Perú, Nueva Zelanda, Puerto Rico, Bélgica, Uruguay; Influencia otros partidos: México, Ecuador, Francia, Canadá, Australia.</p>
+        </div>
+        
+        <!-- Pregunta 11 + gráfico interactivo -->
+        <div class="card">
+            <h3>📊 Pregunta 11 – Diferencia Cámara vs Senado >10%</h3>
+            <p><strong>Sí:</strong> 8 países (27.6%) – Aruba, Australia, Canadá, Francia, Italia, México, Puerto Rico, Suiza</p>
+            <p><strong>No:</strong> 21 países (72.4%) – Resto de países</p>
+            <div class="graph-container" id="graphSenadoCamara">
+                <canvas id="chartDiferenciaCamaraSenado" width="400" height="280"></canvas>
+                <div>
+                    <button class="btn-interact" id="btnResaltarMayor">📈 Mostrar % diferencia >10%</button>
+                    <button class="btn-interact" id="btnResaltarMenor">📉 Mostrar % diferencia ≤10%</button>
+                </div>
+                <p class="tooltip-custom" data-tooltip="En 8 países hubo desbalance notable entre ambas corporaciones">✨ Hover: Diferencia >10% representa desbalance.</p>
+            </div>
+        </div>
+        
+        <!-- Pregunta 12 Razón (texto) -->
+        <div class="card"><h3>🗣️ Pregunta 12 – Razón de la diferencia</h3><p>Cercanía de candidatos a Cámara vs Senado lejano: menor identificación con listas nacionales.</p></div>
+        
+        <!-- Pregunta 13: ¿Qué hizo falta? visual mejorada -->
+        <div class="card">
+            <h3>❌ Pregunta 13 – ¿Qué hizo falta en la campaña?</h3>
+            <div class="quote-card">📢 “Presencia física de los candidatos, pedagogía electoral más clara y mayor pauta digital segmentada por país.”</div>
+            <div class="frequency-bar"><span class="bar-label">Presencia física de candidatos</span><div class="bar-fill"><span style="width: 62%"></span></div><span>~18 países (62%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Pedagogía electoral clara</span><div class="bar-fill"><span style="width: 41%"></span></div><span>~12 países (41%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Pauta digital segmentada</span><div class="bar-fill"><span style="width: 34%"></span></div><span>~10 países (34%)</span></div>
+            <div class="quote-card">✍️ Cita: “Nueva Zelanda: 'No tuvimos la posibilidad de tener a las candidatas por la lejanía y el costo de desplazamiento'.”</div>
+        </div>
+        
+        <!-- Pregunta 14: Priorización territorios -->
+        <div class="card">
+            <h3>🎯 Pregunta 14 – ¿Se priorizaron correctamente los territorios?</h3>
+            <p><strong>Sí:</strong> 26 países (89.7%)</p>
+            <p><strong>No:</strong> 3 países (10.3%) – Argentina, Aruba, Austria</p>
+        </div>
+        
+        <!-- Pregunta 15: 3 acciones concretas con barras de frecuencia -->
+        <div class="card">
+            <h3>📌 Pregunta 15 – Tres acciones concretas para mejorar</h3>
+            <div class="frequency-bar"><span class="bar-label">Capacitación / formación líderes</span><div class="bar-fill"><span style="width: 55%"></span></div><span>16 países (55%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Presencia continua en territorio</span><div class="bar-fill"><span style="width: 45%"></span></div><span>13 países (45%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Mejorar pedagogía electoral</span><div class="bar-fill"><span style="width: 24%"></span></div><span>7 países (24%)</span></div>
+            <div class="frequency-bar"><span class="bar-label">Estrategia digital / redes</span><div class="bar-fill"><span style="width: 21%"></span></div><span>6 países (21%)</span></div>
+            <div class="word-cloud">
+                <span class="cloud-badge">Escuela de liderazgo</span>
+                <span class="cloud-badge">Presencia anual</span>
+                <span class="cloud-badge">Simulacros electorales</span>
+                <span class="cloud-badge">Contenido digital local</span>
+            </div>
+        </div>
+        
+        <!-- Pregunta 16: ¿Qué cambiar urgentemente? resumen visual -->
+        <div class="card">
+            <h3>⚡ Pregunta 16 – ¿Qué se debe cambiar urgentemente?</h3>
+            <div class="word-cloud">
+                <span class="cloud-badge large">Campañas reactivas → planificación anual</span>
+                <span class="cloud-badge medium">Presencia territorial permanente</span>
+                <span class="cloud-badge medium">Profesionalizar sistema digital</span>
+                <span class="cloud-badge">Escuela de liderazgo continua</span>
+                <span class="cloud-badge">Base financiera sostenible</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONCLUSIONES con texto literal del PDF -->
+    <section id="conclusiones" class="section">
+        <h2 class="section-title">🔮 Conclusiones estratégicas</h2>
+        <div class="card">
+            <h3>V. Análisis General y Sugerencias</h3>
+            <p><strong>Puntos Clave:</strong></p>
+            <ul>
+                <li><strong>El Líder es el eje:</strong> La campaña en el exterior depende excesivamente de la voluntad y recursos propios de los líderes voluntarios.</li>
+                <li><strong>Invisibilidad:</strong> El mayor enemigo fue el desconocimiento de las candidatas fuera de los círculos políticos activos.</li>
+                <li><strong>Pedagogía:</strong> Existe una confusión real sobre cómo marcar el tarjetón en el exterior, lo que genera votos nulos o pérdida de interés.</li>
+            </ul>
+            <p><strong>Sugerencias Estratégicas:</strong></p>
+            <ul>
+                <li><strong>Institucionalización:</strong> No esperar a la campaña para contactar a los líderes; crear una "Mesa Permanente del Exterior".</li>
+                <li><strong>Digital Localizado:</strong> En lugar de una gran estrategia nacional, crear micro-campañas digitales enfocadas en las problemáticas de los colombianos en España, EE.UU., etc.</li>
+                <li><strong>Kit de Herramientas:</strong> Proveer a los equipos de un "Manual de Marca y Pedagogía" descargable y adaptable para que no dependan del envío físico de materiales desde Colombia.</li>
+                <li><strong>Presencia Híbrida:</strong> Si el candidato no puede viajar, institucionalizar "Town Halls" virtuales periódicos con agenda local.</li>
+            </ul>
+            <p><strong>Conclusión Final:</strong> La campaña fue resiliente y logró resultados positivos gracias al esfuerzo humano, pero para 2026 requiere una transición de un modelo de "voluntariado espontáneo" a uno de "estructura orgánica profesionalizada" con soporte financiero y técnico real.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Campaña Congreso 2026 Internacional · Evaluación equipos exteriores · Todos los análisis basados en informe oficial</p>
+    <p id="year"></p>
+</footer>
+
+<script>
+    // ---------- SPA: mostrar sección seleccionada ----------
+    const sections = document.querySelectorAll('.section');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    
+    function showSection(sectionId) {
+        sections.forEach(sec => sec.classList.remove('active'));
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) activeSection.classList.add('active');
+        setTimeout(() => {
+            if (window.myCharts) {
+                window.myCharts.forEach(chart => {
+                    if (chart && typeof chart.resize === 'function') chart.resize();
+                    if (chart && typeof chart.update === 'function') chart.update();
+                });
+            }
+            window.dispatchEvent(new Event('resize'));
+        }, 100);
+    }
+    
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const sectionId = btn.getAttribute('data-section');
+            if (sectionId) {
+                showSection(sectionId);
+                document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    
+    // ---------- GRÁFICOS CHART.JS ----------
+    window.myCharts = [];
+    
+    const ctx1 = document.getElementById('chartResultadoGeneral').getContext('2d');
+    window.myCharts.push(new Chart(ctx1, { type: 'bar', data: { labels: ['Muy positivo', 'Positivo', 'Regular', 'Negativo'], datasets: [{ label: 'Países', data: [6,19,3,1], backgroundColor: ['#1DF56988','#274FF2aa','#FFC107aa','#D9534Faa'], borderRadius: 8 }] }, options: { responsive: true } }));
+    
+    const ctx2 = document.getElementById('chartActividades').getContext('2d');
+    window.myCharts.push(new Chart(ctx2, { type: 'bar', data: { labels: ['Táctica Afinidad','Trabajo líderes','Estrategia digital','Eventos territoriales','Miracones','Salidas impacto','Otras'], datasets: [{ label: 'Países', data: [23,20,20,7,3,3,2], backgroundColor: '#274FF2' }] } }));
+    
+    const ctx3 = document.getElementById('chartPresencia').getContext('2d');
+    window.myCharts.push(new Chart(ctx3, { type: 'doughnut', data: { labels: ['Alto (3)', 'Medio (18)', 'Bajo (8)'], datasets: [{ data: [3,18,8], backgroundColor: ['#1DF569','#274FF2','#CFDDE0'] }] } }));
+    
+    const ctx4 = document.getElementById('chartIdentidad').getContext('2d');
+    window.myCharts.push(new Chart(ctx4, { type: 'pie', data: { labels: ['Sí (6)', 'Parcialmente (11)', 'No (12)'], datasets: [{ data: [6,11,12], backgroundColor: ['#28B463','#F4D03F','#E67E22'] }] } }));
+    
+    const ctx5 = document.getElementById('chartCoaliciones').getContext('2d');
+    window.myCharts.push(new Chart(ctx5, { type: 'bar', data: { labels: ['Positivo','No influyó','Negativo'], datasets: [{ label: 'Países', data: [10,15,4], backgroundColor: '#274FF2' }] } }));
+    
+    // Gráfico interactivo Cámara/Senado
+    const ctxDiff = document.getElementById('chartDiferenciaCamaraSenado').getContext('2d');
+    let diffChart = new Chart(ctxDiff, {
+        type: 'bar',
+        data: { labels: ['Diferencia >10% (8 países)', 'Diferencia ≤10% (21 países)'], datasets: [{ label: 'Porcentaje de países (%)', data: [27.6, 72.4], backgroundColor: ['#274FF2', '#1DF56988'], borderRadius: 10 }] },
+        options: { responsive: true, scales: { y: { beginAtZero: true, max: 100, title: { display: true, text: 'Porcentaje (%)' } } }, plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.raw}% (${ctx.raw === 27.6 ? '8 países' : '21 países'})` } } } }
+    });
+    window.myCharts.push(diffChart);
+    
+    document.getElementById('btnResaltarMayor').addEventListener('click', () => { diffChart.data.datasets[0].backgroundColor = ['#1DF569', '#B0C4DE']; diffChart.update(); });
+    document.getElementById('btnResaltarMenor').addEventListener('click', () => { diffChart.data.datasets[0].backgroundColor = ['#B0C4DE', '#1DF569']; diffChart.update(); });
+    
+    document.getElementById('year').innerText = new Date().getFullYear() + ' · Análisis basado en fuentes oficiales';
+    window.dispatchEvent(new Event('resize'));
+</script>
+
+<style>
+    [data-tooltip] { position: relative; cursor: help; border-bottom: 1px dotted #274FF2; }
+    [data-tooltip]:hover::after { content: attr(data-tooltip); position: absolute; background: #182B30; color: #fff; font-size: 0.75rem; padding: 0.3rem 0.8rem; border-radius: 12px; white-space: nowrap; bottom: 140%; left: 0; z-index: 200; width: max-content; max-width: 220px; box-shadow: 0 2px 12px rgba(0,0,0,0.2); pointer-events: none; }
+    @media (max-width: 600px) { [data-tooltip]:hover::after { white-space: normal; width: 180px; } }
+    .mt-2 { margin-top: 0.5rem; }
+</style>
+</body>
+</html>
